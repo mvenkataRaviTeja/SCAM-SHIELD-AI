@@ -99,7 +99,12 @@ export const analyzeMessage = async (text: string, imageData?: string): Promise<
       },
     });
 
-    const result = JSON.parse(response.text);
+    const responseText = response.text;
+    if (!responseText) {
+      throw new Error("The AI model returned an empty response. Please try again with different input.");
+    }
+
+    const result = JSON.parse(responseText);
     return {
       ...result,
       originalText: text,
