@@ -2,9 +2,12 @@
 import { GoogleGenAI, Type } from "@google/genai";
 import { AnalysisResult, RiskLevel } from "../types";
 
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || "" });
+// Always initialize inside the function or right before use to ensure the most current key is used
+// but we define the constant logic here for clean export.
+const getAIClient = () => new GoogleGenAI({ apiKey: process.env.API_KEY as string });
 
 export const analyzeMessage = async (text: string, imageData?: string): Promise<AnalysisResult> => {
+  const ai = getAIClient();
   const model = "gemini-3-flash-preview";
   
   const systemInstruction = `
@@ -14,8 +17,8 @@ export const analyzeMessage = async (text: string, imageData?: string): Promise<
     IMPORTANT: AVOID FALSE POSITIVES. 
     - Do not classify a message as "Fake" simply because it mentions "winning", "lottery", "prizes", or "packages".
     - A message is ONLY "Fake" if there is evidence of malicious intent:
-        1. Malicious or spoofed URLs.
-        2. Requests for upfront payment (taxes, processing fees).
+        1. Malicious or spoofed URLs (e.g., bit.ly, tinyurl, or misspellings like g00gle.com).
+        2. Requests for upfront payment (taxes, processing fees, shipping).
         3. Requests for sensitive information (passwords, PINs, full SSN).
         4. High-pressure tactics combined with an unofficial contact method.
     - If a message claims a win but contains NO suspicious links, NO phone numbers, and NO requests for money, it should be classified as "Original" or "Suspicious" with a low scam probability.
