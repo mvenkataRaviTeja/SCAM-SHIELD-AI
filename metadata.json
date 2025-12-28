@@ -1,0 +1,7 @@
+{
+  "name": "Scam finder ai",
+  "description": "An advanced scam message analyzer that uses AI to detect phishing, social engineering, and fraudulent intent in SMS, emails, and social media messages.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
